@@ -1,0 +1,39 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Panel Administrativo | Gestión Tienda{% endblock %}
+
+{% block header_content %}
+    <h1 style="font-weight: 300; color: #2c3e50;">Bienvenido al Portal de Gestión</h1>
+    <p style="color: #7f8c8d; font-size: 1.1em;">Control de inventario y monitoreo de clientes en tiempo real</p>
+{% endblock %}
+
+{% block content %}
+<div class="main-dashboard" style="padding: 40px 20px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-top: 20px;">
+    <div class="welcome-text" style="margin-bottom: 40px;">
+        <h2 style="color: #34495e;">Hola de nuevo, <strong>Santiago Villanueva</strong></h2>
+        <p style="color: #95a5a6;">Desde aquí puedes administrar el flujo completo de la tienda online.</p>
+    </div>
+
+    <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        
+        <div class="card" style="padding: 25px; border: 1px solid #edf2f7; border-radius: 10px; transition: transform 0.3s ease;">
+            <h3 style="color: #2d3748; margin-bottom: 15px;">📦 Inventario</h3>
+            <p style="color: #718096; font-size: 0.9em; margin-bottom: 20px;">Agrega nuevos productos, ajusta precios y revisa existencias.</p>
+            <a href="{% url 'tienda:lista_productos' %}" style="display: inline-block; color: #4a5568; text-decoration: none; font-weight: 600; border-bottom: 2px solid #cbd5e0;">Acceder al catálogo &rarr;</a>
+        </div>
+
+        <div class="card" style="padding: 25px; border: 1px solid #edf2f7; border-radius: 10px;">
+            <h3 style="color: #2d3748; margin-bottom: 15px;">👥 Comunidad</h3>
+            <p style="color: #718096; font-size: 0.9em; margin-bottom: 20px;">Consulta la base de datos de clientes y su historial de actividad.</p>
+            <a href="{% url 'tienda:lista_clientes' %}" style="display: inline-block; color: #4a5568; text-decoration: none; font-weight: 600; border-bottom: 2px solid #cbd5e0;">Ver directorios &rarr;</a>
+        </div>
+
+        <div class="card" style="padding: 25px; border: 1px solid #edf2f7; border-radius: 10px;">
+            <h3 style="color: #2d3748; margin-bottom: 15px;">🛒 Órdenes</h3>
+            <p style="color: #718096; font-size: 0.9em; margin-bottom: 20px;">Revisa los pedidos recientes y el estado de cada transacción.</p>
+            <a href="{% url 'tienda:lista_pedidos' %}" style="display: inline-block; color: #4a5568; text-decoration: none; font-weight: 600; border-bottom: 2px solid #cbd5e0;">Historial de ventas &rarr;</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

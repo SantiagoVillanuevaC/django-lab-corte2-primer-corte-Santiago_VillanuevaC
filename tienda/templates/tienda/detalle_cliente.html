@@ -1,0 +1,34 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Detalle Cliente{% endblock %}
+
+{% block content %}
+<h1>Ficha de Cliente</h1>
+
+<dl>
+    <dt><strong>Nombre completo:</strong></dt>
+    <dd>{{ cliente.nombre }}</dd>
+    
+    <dt><strong>Correo electrónico:</strong></dt>
+    <dd>{{ cliente.email }}</dd>
+    
+    <dt><strong>Estado de cuenta:</strong></dt>
+    <dd>{% if cliente.activo %}Activo{% else %}Inactivo{% endif bond %}</dd>
+</dl>
+
+<hr>
+
+<h3>Historial de compras</h3>
+<ul>
+    {% for pedido in pedidos %}
+        <li>Pedido #{{ pedido.id }} - {{ pedido.fecha|date:"d/m/Y" }} ({{ pedido.estado }})</li>
+    {% empty %}
+        <li>No registra pedidos.</li>
+    {% endfor %}
+</ul>
+
+<nav>
+    <a href="{% url 'tienda:lista_clientes' %}">← Volver</a> | 
+    <a href="{% url 'tienda:editar_cliente' cliente.pk %}">Editar Datos</a>
+</nav>
+{% endblock %}
